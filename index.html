@@ -437,13 +437,102 @@ body{background:var(--bg);color:var(--tx)}
 .app-sec .feat{margin:4px auto 48px}
 .app-sec .phones{margin-top:0}
 
+/* ========= قسم الجهاز ========= */
+.dev-sec{position:relative;padding:90px 0 84px;background:linear-gradient(180deg,#0b1413,#0d1b19 45%,#0a1211)}
+.dev-sec>*{width:min(1240px,calc(100% - 56px));margin-inline:auto}
+.dev-sec .section-head{margin-bottom:0}
+.dev-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:32px;align-items:start;margin-top:34px}
+.dev-stage{border:1px solid var(--gl-line);border-radius:24px;background:radial-gradient(110% 80% at 50% 28%,#14332d,#0a1514 72%);padding:20px 20px 16px}
+.dev-svg{display:block;width:100%;height:auto;max-height:600px;margin-inline:auto}
+.dev-svg text{font-family:var(--font);direction:ltr}
+
+.dev-svg .part{cursor:pointer;transition:filter .25s}
+.dev-svg .part:hover,.dev-svg .part.hov{filter:drop-shadow(0 0 7px #dbfa7699)}
+.dev-svg .part.sel{filter:drop-shadow(0 0 10px #dbfa76)}
+.dev-svg .mk circle:first-child{fill:#0b1413cc;stroke:#dbfa76;stroke-width:1.8}
+.dev-svg .mk circle:nth-child(2){fill:#dbfa76}
+.dev-svg .mk{pointer-events:none}
+.dev-svg .mk.ring circle:first-child{fill:none}
+.dev-svg .part.sel .mk circle:first-child{animation:dvping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dvping{0%{transform:scale(1);opacity:1}100%{transform:scale(1.9);opacity:0}}
+
+.dev-svg .bus-line{stroke:#41d1a0;stroke-opacity:.25}
+.dev-svg .bus{stroke:#41d1a0;stroke-opacity:.2}
+.dev-svg .flowline{stroke-dasharray:4 9;stroke-opacity:.55;animation:dvflow 1.4s linear infinite}
+.dev-svg[data-tone=warn] .flowline{stroke:#ffd05a;stroke-opacity:.9;animation-duration:.6s}
+.dev-svg[data-tone=bad] .flowline{stroke:#ff7a6a;stroke-opacity:.9;animation-duration:.6s}
+.dev-svg[data-n="4"] .bus{stroke:#dbfa76;stroke-opacity:.8}
+.dev-svg[data-n="4"][data-tone=bad] .bus{stroke:#ff7a6a}
+@keyframes dvflow{to{stroke-dashoffset:-26}}
+
+.dev-svg .lever{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.dev-svg .br-off .lever{transform:translateY(20px)}
+.dev-svg .br-st{transition:fill .3s}
+.dev-svg .waves path{animation:dvwave 2s ease-in-out infinite}
+.dev-svg .waves path:nth-child(2){animation-delay:.3s}
+@keyframes dvwave{0%,100%{opacity:.25}50%{opacity:1}}
+.dev-svg[data-tone=warn] #dv-led-g,.dev-svg[data-tone=bad] #dv-led-g{animation:dvblink 1s ease-in-out infinite}
+@keyframes dvblink{0%,100%{opacity:.35}50%{opacity:1}}
+#dv-tbead,#dv-theat{transition:fill .5s,r .5s,opacity .5s}
+
+.dev-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #dbfa7618}
+.dev-ctl-l{font-size:12px;font-weight:700;color:var(--tx2)}
+#dv-btns{display:flex;gap:6px;flex-wrap:wrap}
+#dv-btns button{padding:6px 14px;border:1px solid var(--gl-line);border-radius:99px;background:transparent;color:var(--tx);font:700 12.5px var(--font);cursor:pointer;white-space:nowrap}
+#dv-btns button:hover{border-color:var(--lime);color:var(--lime)}
+#dv-btns button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#10201c}
+
+.dev-side{display:grid;gap:14px}
+.dev-parts{display:grid;gap:6px}
+.dev-parts button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border:1px solid var(--gl-line);border-radius:12px;background:#0e1a18;color:var(--tx);font:700 13.5px var(--font);cursor:pointer;text-align:start}
+.dev-parts button small{font:600 11px/1 var(--font);color:var(--tx2);direction:ltr;unicode-bidi:isolate}
+.dev-parts button:hover{border-color:#dbfa7677}
+.dev-parts button[aria-pressed=true]{border-color:var(--lime);background:#dbfa7616}
+.dev-parts button[aria-pressed=true] small{color:var(--lime)}
+.dev-card{padding:16px 18px;border:1px solid #dbfa7633;border-radius:16px;background:linear-gradient(180deg,#dbfa7612,#dbfa7605)}
+.dev-card h3{font-size:17px;margin:0 0 6px}
+.dev-card p{margin:0;color:var(--tx2);font-size:13.5px;line-height:1.85}
+.dev-card .live{margin-top:10px;padding-top:10px;border-top:1px dashed #dbfa7633;color:var(--tx);font-weight:700;display:flex;gap:8px;align-items:flex-start}
+.dev-card .live .dot{flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #dbfa7688;animation:dvpulse 1.8s infinite}
+@keyframes dvpulse{70%{box-shadow:0 0 0 8px #dbfa7600}100%{box-shadow:0 0 0 0 #dbfa7600}}
+.dev-card .note{margin-top:10px;padding:8px 12px;border-radius:10px;background:#ffda8514;border:1px solid #ffda8544;color:#ffda85;font-size:12.5px}
+
+.dev-flow{list-style:none;margin:30px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:none}
+.dev-flow li{position:relative;padding:14px 16px;border:1px solid var(--gl-line);border-radius:16px;background:#0e1a18;transition:border-color .3s,background .3s,opacity .3s;opacity:.55}
+.dev-flow li.on{opacity:1;border-color:#dbfa7677;background:#dbfa7610}
+.dev-flow li.on[data-tone=warn]{border-color:#ffda8588;background:#ffda8510}
+.dev-flow li.on[data-tone=bad]{border-color:#ff7a6a88;background:#ff7a6a10}
+.dev-flow h4{margin:0 0 4px;font-size:14px;color:var(--tx)}
+.dev-flow p{margin:0;font-size:13px;line-height:1.8;color:var(--tx2)}
+.dev-flow li.on p{color:var(--tx)}
+.dev-flow li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-10px;top:50%;width:8px;height:8px;border:solid var(--tx2);border-width:0 0 2px 2px;transform:translateY(-50%) rotate(45deg);opacity:.6}
+
+.dev-circ-wrap{margin-top:26px}
+.dev-circ-wrap h3{font-size:14px;color:var(--tx2);margin:0 0 10px}
+.dev-circ{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dev-circ li{display:flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--gl-line);border-radius:99px;font-size:13px;font-weight:700;background:#0e1a18}
+.dev-circ li i{width:9px;height:9px;border-radius:50%;background:#45ff9a;box-shadow:0 0 8px #45ff9a88}
+.dev-circ li small{color:var(--tx2);font-weight:600}
+.dev-circ li.off{border-color:#ff7a6a66;color:#ffa89b}
+.dev-circ li.off i{background:#ff5a4a;box-shadow:0 0 8px #ff5a4a88}
+
+@media(max-width:1000px){.dev-grid{grid-template-columns:1fr}.dev-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-flow li:nth-child(2)::after{display:none}}
+@media(max-width:600px){
+  .dev-sec{padding:64px 0 60px}.dev-sec>*{width:calc(100% - 28px)}
+  .dev-stage{padding:12px 10px 12px;border-radius:18px}
+  .dev-flow{grid-template-columns:1fr}.dev-flow li::after{display:none}
+  .dev-parts{grid-template-columns:1fr 1fr}.dev-parts button{padding:8px 10px;font-size:12.5px;flex-direction:column;align-items:flex-start;gap:3px}
+  #dv-btns button{padding:6px 11px;font-size:12px}
+}
+@media(max-width:380px){.nav{gap:14px;font-size:12px}.wordmark bdi{display:none}.top{padding-inline:12px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#simulate">انتقل إلى المحاكاة</a>
 <header class="top">
   <a class="brand" href="#simulate" aria-label="أمان"><span class="brandmark" aria-hidden="true"></span><span class="wordmark">أمان <bdi>AMAN</bdi></span></a>
-  <nav class="nav" aria-label="أقسام الصفحة"><a href="#simulate">المحاكاة</a><a href="#app">التطبيق</a></nav>
+  <nav class="nav" aria-label="أقسام الصفحة"><a href="#simulate">المحاكاة</a><a href="#device">الجهاز</a><a href="#app">التطبيق</a></nav>
 </header>
 <main>
 <section class="stage" id="simulate" aria-labelledby="sim-title">
@@ -520,6 +609,146 @@ body{background:var(--bg);color:var(--tx)}
     <div class="ticker" aria-live="polite"><span>آخر حدث</span> <b id="latest">المحاكاة جاهزة للتجربة</b>
       <details class="log"><summary>السجل</summary><ol id="event-list"></ol></details>
       <button type="button" id="reset" class="linkbtn">إعادة الضبط</button></div>
+  </div>
+</section>
+
+<section class="section dev-sec" id="device" aria-labelledby="dev-title">
+  <header class="section-head">
+    <div>
+      <h2 id="dev-title">داخل وحدة أمان</h2>
+      <p>الجهاز الذي يُركَّب عند لوحة التوزيع. اضغط على أي مكوّن لتعرف وظيفته، وغيّر الحالة لترى كيف يتصرف.</p>
+    </div>
+    <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>تصميم مبدئي · قراءات تجريبية</span>
+  </header>
+
+  <div class="dev-grid">
+    <div class="dev-stage">
+      <svg class="dev-svg" id="dv-svg" viewBox="0 0 640 500" role="img" aria-label="رسم تخطيطي لوحدة أمان من الداخل: لوحة إلكترونية فيها معالج وحساسات تيار وحرارة، وصف من القواطع الذكية، وشاشة ومؤشر ضوئي في الواجهة، وهوائي اتصال." data-n="2" data-tone="ok">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f5f2"/><stop offset=".55" stop-color="#cfd9d4"/><stop offset="1" stop-color="#9eaba5"/></linearGradient>
+          <linearGradient id="gFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ebe8"/><stop offset="1" stop-color="#a9b6b0"/></linearGradient>
+          <linearGradient id="gPcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b5e49"/><stop offset="1" stop-color="#0f3c2f"/></linearGradient>
+          <radialGradient id="gHeat"><stop offset="0" stop-color="#ffb15c" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gLed"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <ellipse cx="320" cy="484" rx="258" ry="11" fill="#000" opacity=".5"/>
+
+        <!-- الهيكل -->
+        <rect x="64" y="74" width="512" height="396" rx="36" fill="url(#gBody)" stroke="#ffffff55" stroke-width="1.5"/>
+        <rect x="84" y="92" width="472" height="262" rx="22" fill="#06110f" stroke="#7d8d87" stroke-width="2"/>
+
+        <!-- اللوحة الإلكترونية -->
+        <g class="part" data-part="core">
+          <rect x="100" y="106" width="440" height="124" rx="10" fill="url(#gPcb)" stroke="#2f9a76" stroke-opacity=".7"/>
+          <g stroke="#41d1a0" stroke-opacity=".28" stroke-width="1.5" fill="none">
+            <path d="M118 124H262M118 140H250V150M540 130H470M500 144H400V190M118 214H280M360 214H520M300 106V122"/>
+          </g>
+          <g fill="#0c1417" stroke="#3a4650" stroke-width="1">
+            <rect x="124" y="196" width="22" height="12" rx="2"/><rect x="152" y="196" width="22" height="12" rx="2"/>
+            <rect x="388" y="112" width="26" height="14" rx="2"/><rect x="420" y="112" width="26" height="14" rx="2"/>
+            <rect x="494" y="190" width="30" height="18" rx="2"/>
+          </g>
+          <g class="mk"><circle cx="118" cy="120" r="8"/><circle cx="118" cy="120" r="2.6"/></g>
+        </g>
+
+        <!-- أسلاك القراءة نحو المعالج -->
+        <path class="bus-line flowline" id="dv-wa" d="M206 160H280" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="bus-line flowline" id="dv-wb" d="M447 166H364" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- المعالج -->
+        <g class="part" data-part="esp32">
+          <rect x="276" y="118" width="92" height="92" rx="8" fill="#0f1417" stroke="#4a5864" stroke-width="1.5"/>
+          <path d="M284 117H360M284 211H360" stroke="#c4ced5" stroke-width="5" stroke-dasharray="3 4.2"/>
+          <path d="M275 128V200M369 128V200" stroke="#c4ced5" stroke-width="5" stroke-dasharray="3 4.2"/>
+          <rect x="290" y="132" width="64" height="64" rx="4" fill="#161d22"/>
+          <text x="322" y="162" text-anchor="middle" fill="#dbe4ea" font-size="15" font-weight="700" letter-spacing=".5">ESP32</text>
+          <text x="322" y="182" text-anchor="middle" fill="#dbfa76" font-size="11" font-weight="700" letter-spacing="1.5">AI</text>
+          <g class="mk"><circle cx="372" cy="118" r="8"/><circle cx="372" cy="118" r="2.6"/></g>
+        </g>
+
+        <!-- حساسا التيار والحرارة -->
+        <g class="part" data-part="sensors">
+          <path d="M110 160H252" stroke="#d98a3b" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="176" cy="160" r="30" fill="#0b0f12" stroke="#424b52" stroke-width="3"/>
+          <circle cx="176" cy="160" r="16" fill="#06110f" stroke="#2b3238"/>
+          <path d="M146 160a30 30 0 0 1 60 0" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <path d="M150 160H202" stroke="#d98a3b" stroke-width="7" stroke-linecap="round"/>
+          <g class="mk"><circle cx="176" cy="122" r="8"/><circle cx="176" cy="122" r="2.6"/></g>
+          <rect x="424" y="190" width="68" height="30" rx="4" fill="#2a343a" stroke="#4c5a63"/>
+          <circle cx="442" cy="205" r="6" fill="#8d99a2" stroke="#4c5a63"/><circle cx="474" cy="205" r="6" fill="#8d99a2" stroke="#4c5a63"/>
+          <path d="M456 176V190" stroke="#cfd6db" stroke-width="2"/>
+          <circle id="dv-theat" cx="456" cy="166" r="22" fill="url(#gHeat)" opacity=".25"/>
+          <circle id="dv-tbead" cx="456" cy="166" r="8" fill="#ffb15c" stroke="#7a3f12" stroke-width="1.5"/>
+          <g class="mk"><circle cx="486" cy="150" r="8"/><circle cx="486" cy="150" r="2.6"/></g>
+        </g>
+
+        <!-- ناقل التحكم إلى القواطع -->
+        <path class="bus-line bus" d="M322 211V244M150 244H490" fill="none" stroke-width="2"/>
+
+        <!-- القواطع الذكية -->
+        <g class="part" data-part="breakers" id="dv-br"></g>
+
+        <!-- الواجهة الأمامية -->
+        <path d="M64 354H576V434A36 36 0 0 1 540 470H100A36 36 0 0 1 64 434Z" fill="url(#gFront)"/>
+        <path d="M64 354H576" stroke="#6f7d77" stroke-width="3"/>
+        <g stroke="#7d8a85" stroke-width="3" stroke-linecap="round"><path d="M92 384H122M92 396H122M92 408H122M92 420H122"/></g>
+
+        <g class="part" data-part="oled">
+          <rect x="208" y="372" width="224" height="74" rx="13" fill="#0a1012" stroke="#5a6a65" stroke-width="2"/>
+          <rect x="216" y="380" width="208" height="58" rx="8" fill="#03080a"/>
+          <path d="M236 392l11-4 11 4v9c0 6-5 10-11 12-6-2-11-6-11-12z" fill="none" stroke="#7fc4ff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M248 392l-4 7h4l-2 6 6-8h-4z" fill="#7fc4ff"/>
+          <text x="266" y="404" fill="#eaf1e5" font-size="17" font-weight="700" letter-spacing="1.5">AMAN</text>
+          <text id="dv-o-r" x="414" y="402" text-anchor="end" fill="#93a79b" font-size="11.5">2.40 kW · 34°C</text>
+          <text id="dv-o-s" x="320" y="428" text-anchor="middle" direction="rtl" fill="#dbfa76" font-size="14" font-weight="700">تشغيل معتاد</text>
+          <g class="mk"><circle cx="436" cy="372" r="8"/><circle cx="436" cy="372" r="2.6"/></g>
+        </g>
+
+        <g class="part" data-part="led">
+          <circle id="dv-led-g" cx="478" cy="409" r="19" fill="url(#gLed)" color="#45ff9a" opacity=".85"/>
+          <circle id="dv-led" cx="478" cy="409" r="7" fill="#45ff9a" stroke="#0b2018" stroke-width="2"/>
+          <g class="mk ring"><circle cx="478" cy="409" r="13"/></g>
+        </g>
+        <rect x="298" y="452" width="44" height="9" rx="4.5" fill="#8d9a95"/>
+
+        <!-- الاتصال -->
+        <g class="part" data-part="wifi">
+          <rect x="484" y="40" width="14" height="36" rx="3" fill="#252a2f"/>
+          <rect x="487" y="6" width="8" height="40" rx="4" fill="#15181b" stroke="#3a4249"/>
+          <g class="waves" fill="none" stroke="#7fc4ff" stroke-width="3" stroke-linecap="round">
+            <path d="M474 22a24 24 0 0 1 0-20" /><path d="M508 2a24 24 0 0 1 0 20"/>
+          </g>
+          <g transform="translate(112 436)" fill="none" stroke="#2f7fc0" stroke-width="3.2" stroke-linecap="round">
+            <path d="M-16 -6a22 22 0 0 1 32 0"/><path d="M-10 0a13 13 0 0 1 20 0"/><circle cx="0" cy="8" r="2.6" fill="#2f7fc0"/>
+          </g>
+          <g class="mk ring"><circle cx="112" cy="436" r="19"/></g>
+          <g class="mk"><circle cx="491" cy="6" r="8"/><circle cx="491" cy="6" r="2.6"/></g>
+        </g>
+      </svg>
+
+      <div class="dev-ctl" role="group" aria-label="حالة الجهاز">
+        <span class="dev-ctl-l">الحالة</span>
+        <div id="dv-btns"></div>
+      </div>
+    </div>
+
+    <aside class="dev-side" aria-label="مكوّنات الجهاز">
+      <div class="dev-parts" id="dv-parts" role="group" aria-label="اختر مكوّنًا"></div>
+      <div class="dev-card" id="dv-card" aria-live="polite">
+        <h3 id="dv-c-t"></h3>
+        <p id="dv-c-d"></p>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span id="dv-c-l"></span></p>
+        <p class="note" id="dv-c-n" hidden></p>
+      </div>
+    </aside>
+  </div>
+
+  <ol class="dev-flow" id="dv-flow" aria-label="ما يفعله الجهاز الآن"></ol>
+
+  <div class="dev-circ-wrap">
+    <h3>حالة الدوائر عند القواطع</h3>
+    <ul class="dev-circ" id="dv-circ"></ul>
   </div>
 </section>
 
@@ -1531,6 +1760,7 @@ function renderSim() {
   result.hidden = !view.result;
   result.textContent = view.result;
   if (R3) R3.update(view);
+  if (window.devUpdate) devUpdate(view);
   renderControls(view);
   renderUse(view);
   drawChart(view);
@@ -1627,6 +1857,157 @@ function showPhoneReport(key) {
     '<div class="acard lime" style="font-size:10.5px;line-height:1.65;color:#35433a">اقتراح أمان: جدولة تسخين المياه بعد الذروة إذا كانت التعرفة الزمنية تتيح توفيرًا.</div>';
 }
 
+
+/* ========= محاكاة الجهاز ========= */
+const DV_BR = [['ac','التكييف'],['lamp','الإنارة'],['tv','التلفاز'],['charger','الشحن'],['other','أحمال أخرى'],['fridge','الثلاجة']];
+const DV_PARTS = {
+  core:{t:'وحدة أمان الأساسية', en:'AMAN Core Unit',
+    d:'اللوحة التي تجمع الحساسات والمعالج والقواطع في علبة واحدة، وتُركَّب عند لوحة التوزيع.',
+    live:c=>'تراقب 6 دوائر · الحمل الكلي ' + c.total + ' ك.و'},
+  esp32:{t:'المعالج ESP32', en:'ESP32 AI Processor',
+    d:'يقرأ الحساسات ويقارن القراءة بنمط المنزل المعتاد داخل الجهاز نفسه، ثم يقرّر: مراقبة أو تنبيه أو عزل.',
+    note:'مبدئي: ESP32 يشغّل نماذج خفيفة (TinyML) على الجهاز. التحليل الأثقل يتم في التطبيق أو السحابة.',
+    live:c=>c.S.a},
+  sensors:{t:'حساسات التيار والحرارة', en:'Current & Temperature Sensors',
+    d:'حساس التيار يقيس الحمل، وحساس الحرارة يقرأ حرارة نقطة التوصيل. القراءتان معًا تكشفان ما لا يكشفه القاطع العادي.',
+    live:c=>'الحمل ' + c.total + ' ك.و · حرارة التوصيل ' + c.temp + '° م' + (c.temp >= 60 ? ' (ارتفاع غير معتاد)' : '')},
+  breakers:{t:'القواطع الذكية', en:'Smart Circuit Breakers',
+    d:'تفصل الدائرة المتأثرة وحدها، فتبقى بقية الدوائر والثلاجة تعمل. ولا تعيد التوصيل تلقائيًا بعد خطر مؤكد.',
+    live:c=>c.on + ' من 6 دوائر تعمل' + (c.on < 6 ? ' · ' + c.offNames : '')},
+  oled:{t:'شاشة OLED', en:'OLED Display (Indicators)',
+    d:'تعرض حالة المنزل لمن يقف أمام اللوحة: طبيعي، أو تنبيه، أو دائرة معزولة.',
+    live:c=>'الشاشة تعرض: «' + c.S.oled + '»'},
+  led:{t:'مؤشر LED', en:'LED Indicator (Status)',
+    d:'أخضر للوضع الطبيعي، وكهرماني للتنبيه، وأحمر للعزل أو الطوارئ. يُرى من بعيد دون فتح التطبيق.',
+    live:c=>'اللون الآن: ' + ({ok:'أخضر', warn:'كهرماني', bad:'أحمر'})[c.S.led]},
+  wifi:{t:'اتصال Wi-Fi / Zigbee', en:'Wi-Fi / Zigbee Connectivity',
+    d:'يرسل القراءات والتنبيهات إلى التطبيق، ويتواصل مع الأجهزة المتوافقة للتحكم بها عن بُعد.',
+    note:'مبدئي: ESP32 التقليدي يدعم Wi-Fi فقط. لدعم Zigbee يلزم طراز مثل ESP32-C6 أو شريحة مرافقة.',
+    live:()=>'متصل بالتطبيق · آخر قراءة قبل لحظات'}
+};
+const DV_ORDER = ['core','esp32','sensors','breakers','oled','led','wifi'];
+const DV_STEPS = ['يقيس','يحلّل','يقرّر','ينفّذ'];
+const DV_NO = 'لم يلزم';
+/* n = عدد المراحل النشطة، a/d/x = نص كل مرحلة، m اختياري يستبدل نص القياس */
+const DV_KEYS = {
+  normal:      {n:2, tone:'ok',   led:'ok',   oled:'تشغيل معتاد',      a:'النمط مألوف: ذروة تكييف', d:'لا حاجة للتدخل', x:''},
+  away:        {n:3, tone:'warn', led:'warn', oled:'بانتظار موافقتك',  a:'الحمل يتراجع كما قبل كل مغادرة', d:'يقترح التوفير ويطلب إذنك', x:'ينتظر موافقتك'},
+  away_on:     {n:4, tone:'ok',   led:'ok',   oled:'وضع التوفير',      a:'الحمل يتراجع كما قبل كل مغادرة', d:'تمت موافقتك', x:'أُوقفت الإنارة والتلفاز والشحن، وبقيت الثلاجة'},
+  charge:      {n:2, tone:'ok',   led:'ok',   oled:'يشحن الهاتف',      a:'نسبة البطارية تصل من الهاتف', d:'ينتظر اكتمال الشحن', x:''},
+  charge_full: {n:4, tone:'ok',   led:'ok',   oled:'اكتمل الشحن',      a:'نسبة البطارية تصل من الهاتف', d:'بلغت البطارية 100%', x:'أُوقف منفذ الشحن وحده'},
+  fault:       {n:3, tone:'warn', led:'warn', oled:'تنبيه حرارة',      a:'الحرارة تصعد والحمل ثابت: نمط غير معتاد', d:'تنبيه مبكر للأسرة', x:''},
+  fault_iso:   {n:4, tone:'bad',  led:'bad',  oled:'دائرة معزولة',     m:'قبل الفصل: حمل 2.40 ك.و وحرارة 73° م', a:'الحرارة تصعد والحمل ثابت: نمط غير معتاد', d:'خطر مؤكد', x:'القاطع الذكي يفصل دائرة التكييف وحدها'},
+  smoke:       {n:2, tone:'ok',   led:'ok',   oled:'الكواشف جاهزة',    a:'كواشف مستقلة تنتظر إشارة', d:'', x:''},
+  smoke_alarm: {n:4, tone:'bad',  led:'bad',  oled:'إنذار طوارئ',      m:'إشارة من كاشف مستقل', a:'مصدر مستقل وموثوق', d:'إنذار طوارئ', x:'صفارة، وتنبيه عاجل للأسرة، وتعليمات إخلاء'},
+  power:       {n:4, tone:'bad',  led:'bad',  oled:'معزولة بعد عطل',   m:'عاد الجهد إلى 230 ف', a:'الدائرة المتأثرة ما زالت معزولة', d:'لا إعادة تلقائية', x:'تبقى معزولة حتى التحقق منها'},
+  power_ok:    {n:4, tone:'ok',   led:'ok',   oled:'استؤنف التشغيل',   m:'الدائرة بعد التحقق', a:'اجتازت الفحص التجريبي', d:'بانتظار إعادة تشغيل يدوية', x:'أُعيد التشغيل يدويًا'}
+};
+const DV_BTNS = [
+  ['normal','تشغيل معتاد', () => { showScenario('normal'); }],
+  ['fault','اشتباه خلل', () => { sim.isolated = false; showScenario('fault'); }],
+  ['fault_iso','عزل الدائرة', () => { sim.isolated = false; showScenario('fault'); actionHandlers.isolate(); renderSim(); }],
+  ['away_on','توفير بموافقتك', () => { sim.away = ''; showScenario('away'); actionHandlers['away-on'](); renderSim(); }],
+  ['smoke_alarm','إنذار دخان', () => { sim.emergency = ''; showScenario('smoke'); actionHandlers.smoke(); renderSim(); }]
+];
+let dvSel = 'sensors', dvCtx = null;
+
+function dvKey() {
+  const a = sim.active;
+  if (a === 'fault') return sim.isolated ? 'fault_iso' : 'fault';
+  if (a === 'away') return sim.away === 'approved' ? 'away_on' : 'away';
+  if (a === 'charge') return sim.battery === 100 ? 'charge_full' : 'charge';
+  if (a === 'smoke') return sim.emergency ? 'smoke_alarm' : 'smoke';
+  if (a === 'power') return sim.restored ? 'power_ok' : 'power';
+  return 'normal';
+}
+
+function dvBuild() {
+  const svg = $('dv-svg');
+  $('dv-br').innerHTML = DV_BR.map((b, i) => {
+    const x = 126 + (5 - i) * 66;
+    return '<g class="br" data-br="' + b[0] + '"><rect x="' + x + '" y="252" width="58" height="88" rx="5" fill="#e3e9e6" stroke="#8f9c96"/>' +
+      '<circle cx="' + (x + 29) + '" cy="264" r="4.5" fill="#8a9490" stroke="#5b6560"/>' +
+      '<rect x="' + (x + 15) + '" y="276" width="28" height="44" rx="5" fill="#1e2629"/>' +
+      '<g class="lever"><rect x="' + (x + 19) + '" y="279" width="20" height="20" rx="4" fill="#4b585e" stroke="#2c3438"/><path d="M' + (x + 24) + ' 289h10" stroke="#9fb0b6" stroke-width="2" stroke-linecap="round"/></g>' +
+      '<rect class="br-st" x="' + (x + 9) + '" y="326" width="40" height="7" rx="3.5" fill="#2fd679"/></g>';
+  }).join('') +
+  '<g class="mk"><circle cx="126" cy="250" r="8"/><circle cx="126" cy="250" r="2.6"/></g>';
+  const parts = $('dv-parts');
+  parts.innerHTML = DV_ORDER.map(k => '<button type="button" aria-pressed="false" data-p="' + k + '">' + DV_PARTS[k].t + '<small>' + DV_PARTS[k].en + '</small></button>').join('');
+  parts.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => dvSelect(b.dataset.p));
+    b.addEventListener('mouseenter', () => dvHover(b.dataset.p, true));
+    b.addEventListener('mouseleave', () => dvHover(b.dataset.p, false));
+  });
+  svg.querySelectorAll('.part').forEach(g => g.addEventListener('click', () => dvSelect(g.dataset.part)));
+  $('dv-btns').innerHTML = DV_BTNS.map(b => '<button type="button" aria-pressed="false" data-k="' + b[0] + '">' + b[1] + '</button>').join('');
+  $('dv-btns').querySelectorAll('button').forEach((btn, i) => btn.addEventListener('click', () => DV_BTNS[i][2]()));
+  $('dv-flow').innerHTML = DV_STEPS.map(s => '<li><h4>' + s + '</h4><p></p></li>').join('');
+  $('dv-circ').innerHTML = DV_BR.map(b => '<li data-c="' + b[0] + '"><i aria-hidden="true"></i>' + b[1] + (b[0] === 'fridge' ? ' <small>أساسية · لا تُقطع</small>' : '') + '</li>').join('');
+}
+function dvHover(k, on) { const g = document.querySelector('#dv-svg .part[data-part="' + k + '"]'); if (g) g.classList.toggle('hov', on); }
+function dvSelect(k) {
+  dvSel = k;
+  document.querySelectorAll('#dv-svg .part').forEach(g => g.classList.toggle('sel', g.dataset.part === k));
+  document.querySelectorAll('#dv-parts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === k)));
+  const p = DV_PARTS[k];
+  $('dv-c-t').textContent = p.t;
+  $('dv-c-d').textContent = p.d;
+  const n = $('dv-c-n'); n.hidden = !p.note; n.textContent = p.note || '';
+  if (dvCtx) $('dv-c-l').textContent = p.live(dvCtx);
+}
+
+function devUpdate(view) {
+  if (!$('dv-svg')) return;
+  const key = dvKey(), S = DV_KEYS[key], dev = view.dev;
+  const total = rt(dev.ac + dev.tv + dev.lamp + dev.charger + dev.other, 2);
+  const temp = Math.round(view.temp);
+  const svg = $('dv-svg');
+  svg.dataset.n = S.n; svg.dataset.tone = S.tone;
+  /* القواطع */
+  const offNames = [];
+  let on = 0;
+  DV_BR.forEach(([k, name]) => {
+    const isOn = k === 'fridge' ? true : dev[k] > 0;
+    if (isOn) on++; else offNames.push(name);
+    const g = svg.querySelector('.br[data-br="' + k + '"]');
+    g.classList.toggle('br-off', !isOn);
+    g.querySelector('.br-st').setAttribute('fill', isOn ? '#2fd679' : '#ff5a4a');
+    const li = document.querySelector('#dv-circ li[data-c="' + k + '"]');
+    li.classList.toggle('off', !isOn);
+    li.title = isOn ? 'تعمل' : 'مفصولة';
+  });
+  /* حساس الحرارة: يتلوّن مع الارتفاع */
+  const t = Math.max(0, Math.min(1, (temp - 34) / 34));
+  const mix = (a, b) => Math.round(a + (b - a) * t);
+  $('dv-tbead').setAttribute('fill', 'rgb(' + mix(255, 255) + ',' + mix(177, 59) + ',' + mix(92, 47) + ')');
+  $('dv-tbead').setAttribute('r', (8 + t * 2.5).toFixed(1));
+  $('dv-theat').setAttribute('opacity', (.2 + t * .8).toFixed(2));
+  $('dv-theat').setAttribute('r', (20 + t * 12).toFixed(1));
+  /* الشاشة والمؤشر */
+  $('dv-o-s').textContent = S.oled;
+  $('dv-o-s').setAttribute('fill', S.tone === 'bad' ? '#ffa89b' : S.tone === 'warn' ? '#ffda85' : '#dbfa76');
+  $('dv-o-r').textContent = total + ' kW · ' + temp + '°C';
+  const col = {ok:'#45ff9a', warn:'#ffd05a', bad:'#ff5a4a'}[S.led];
+  $('dv-led').setAttribute('fill', col);
+  $('dv-led-g').setAttribute('color', col);
+  /* المراحل */
+  const m = S.m || (total + ' ك.و · ' + temp + '° م');
+  const texts = [m, S.a, S.d, S.x];
+  document.querySelectorAll('#dv-flow li').forEach((li, i) => {
+    const active = i < S.n && texts[i];
+    li.classList.toggle('on', !!active);
+    if (active) li.dataset.tone = (i >= 2 && S.tone !== 'ok') ? S.tone : 'ok'; else delete li.dataset.tone;
+    li.querySelector('p').textContent = active ? texts[i] : DV_NO;
+  });
+  /* أزرار الحالة */
+  document.querySelectorAll('#dv-btns button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === key)));
+  dvCtx = {S, total, temp, on, offNames: offNames.join('، ')};
+  $('dv-c-l').textContent = DV_PARTS[dvSel].live(dvCtx);
+}
+window.devUpdate = devUpdate;
+dvBuild();
+dvSelect('sensors');
 
 const reports = {
   day:{use:'14.8', save:'1.2', peak:'18:00–20:00', load:[6.1,3.6,2.7,1.5,.9]},
