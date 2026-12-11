@@ -398,6 +398,15 @@ body{background:var(--bg);color:var(--tx)}
 .intro p b{color:#dbfa76}
 .scenarios button{padding:9px 13px}
 
+.feat{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px auto 6px;padding:0}
+.feat li{padding:6px 13px;border:1px solid var(--gl-line);border-radius:99px;font-size:13px;font-weight:600;color:var(--tx);background:#ffffff08}
+.alexa{margin-top:56px;padding:22px 26px;border:1px solid var(--gl-line);border-radius:18px;background:var(--gl)}
+.alexa-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.alexa h3{margin:0;font-size:19px;color:var(--tx)}
+.alexa p{margin:8px 0 14px;color:var(--tx2);font-size:14px;line-height:1.7}
+.say{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0;padding:0}
+.say li span{display:block;padding:11px 14px;border-radius:14px 14px 14px 4px;background:#7fc4ff1c;border:1px solid #7fc4ff44;color:var(--tx);font-size:13.5px;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -416,9 +425,9 @@ body{background:var(--bg);color:var(--tx)}
   <div class="hud">
     <div class="col col-a">
       <div class="intro">
-        <h1 id="sim-title">أمان داخل صالة منزلك</h1>
-        <p>وحدة ذكية تُركَّب عند لوحة التوزيع، وضعناها في الصالة ليظهر عملها: <b>تتعلّم</b> نمط كل دائرة، و<b>تتوقّع</b> خلوّ البيت، و<b>تحمي</b> قبل أن يتحوّل الخلل إلى حريق.</p>
-        <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>التوفير بإذنك · والحماية فورية</span> <span class="pill">محاكاة · أرقام مبدئية</span>
+        <h1 id="sim-title">توقّف عن هدر الطاقة</h1>
+        <p><b>أمان</b>: نظام ذكي لطاقة المنزل يعمل بالذكاء الاصطناعي. يتصل بالنظام الكهربائي للمنزل، ويجمع بيانات الاستهلاك لحظيًا، ويحلّل نمطه، ويكشف الاستخدام غير المعتاد والهدر، ويقترح طرق التوفير. وضعناه في الصالة هنا ليظهر عمله.</p>
+        <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>تنبيهات الطوارئ</span> <span class="pill">محاكاة · أرقام مبدئية</span>
       </div>
       <article class="gp decision" id="decision" data-tone="ok" aria-live="polite">
         <div class="gp-top"><h3>قرار أمان</h3><span class="pill" id="decision-state">تشغيل معتاد</span></div>
@@ -459,11 +468,11 @@ body{background:var(--bg);color:var(--tx)}
 
   <div class="dock">
     <div class="scenarios" role="group" aria-label="سيناريوهات المحاكاة">
-      <span class="verb">يتعلّم</span>
+      <span class="verb">يراقب</span>
       <button data-scenario="normal" aria-pressed="true">ذروة طبيعية</button>
-      <span class="verb">يتوقّع</span>
+      <span class="verb">يوصي</span>
       <button data-scenario="away" aria-pressed="false">مغادرة متوقعة</button>
-      <span class="verb">يحمي</span>
+      <span class="verb">ينبّه عند الطوارئ</span>
       <button data-scenario="fault" aria-pressed="false">اشتباه خلل</button>
       <button data-scenario="power" aria-pressed="false">عودة التغذية</button>
       <button data-scenario="smoke" aria-pressed="false">دخان أو غاز</button>
@@ -478,9 +487,17 @@ body{background:var(--bg);color:var(--tx)}
 
 <section class="section app-sec" id="app" aria-labelledby="app-title">
     <header class="section-head">
-      <div><h2 id="app-title">تطبيق أمان على هاتفك</h2><p>يرتبط التطبيق بوحدة أمان عند لوحة التوزيع، ويعرض لك التقارير والتنبيهات وحالة كل دائرة، ويتيح لك الموافقة على اقتراحات التوفير.</p></div>
+      <div><h2 id="app-title">تطبيق المنزل الذكي</h2><p>يتيح لك التطبيق متابعة استهلاك منزلك والتحكم به من هاتفك.</p></div>
       <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>نصوص ومحتوى مبدئي</span>
     </header>
+
+    <ul class="feat" aria-label="ما يتيحه التطبيق">
+      <li>مراقبة استهلاك الكهرباء لحظيًا</li>
+      <li>عرض الاستهلاك حسب الجهاز</li>
+      <li>تقارير أسبوعية</li>
+      <li>توصيات توفير مخصّصة</li>
+      <li>التحكم عن بُعد بالأجهزة المتوافقة</li>
+    </ul>
     <div class="phones">
 
       <!-- ١. الرئيسية -->
@@ -513,7 +530,7 @@ body{background:var(--bg);color:var(--tx)}
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 6 13.500h5.200L10 22l8-11.800h-5.400z"/></svg>الدوائر</div>
           </div>
         </div></div>
-        <div class="kws"><div class="kw" style="top:22%;--len:78px"><b>الحمل الحيّ</b><small>يتحدّث لحظيًا</small></div><div class="kw" style="top:60%;--len:64px"><b>اقتراح بموافقتك</b><small>لا ينفّذ دون إذنك</small></div><div class="kw" style="top:86%;--len:60px"><b>تحكّم سريع</b><small>تشغيل وإيقاف</small></div></div>
+        <div class="kws"><div class="kw" style="top:22%;--len:78px"><b>استهلاك لحظي</b><small>يتحدّث مباشرة</small></div><div class="kw" style="top:60%;--len:64px"><b>توصية توفير</b><small>بموافقتك</small></div><div class="kw" style="top:86%;--len:60px"><b>تحكّم عن بُعد</b><small>بالأجهزة المتوافقة</small></div></div>
         <figcaption class="pcap"><strong>الشاشة الرئيسية</strong><span>الحمل الآن وحالة المنزل واقتراح اليوم.</span></figcaption>
       </figure>
 
@@ -536,7 +553,7 @@ body{background:var(--bg);color:var(--tx)}
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 6 13.500h5.200L10 22l8-11.800h-5.400z"/></svg>الدوائر</div>
           </div>
         </div></div>
-        <div class="kws"><div class="kw" style="top:24%;--len:80px"><b>وفر تقديري</b><small>مقارنة بالأسبوع السابق</small></div><div class="kw" style="top:50%;--len:70px"><b>أحمال مرتّبة</b><small>من الأعلى إلى الأدنى</small></div><div class="kw" style="top:88%;--len:60px"><b>تصدير التقرير</b><small>PDF للمدرسة أو الأسرة</small></div></div>
+        <div class="kws"><div class="kw" style="top:24%;--len:80px"><b>توفير متوقَّع</b><small>مقارنة بالأسبوع السابق</small></div><div class="kw" style="top:50%;--len:70px"><b>حسب الجهاز</b><small>من الأعلى إلى الأدنى</small></div><div class="kw" style="top:88%;--len:60px"><b>تقرير أسبوعي</b><small>مخصّص لمنزلك</small></div></div>
         <figcaption class="pcap"><strong>التقارير</strong><span>الاستهلاك والوفر وأوقات الذروة، يوميًا وأسبوعيًا وشهريًا.</span></figcaption>
       </figure>
 
@@ -560,7 +577,7 @@ body{background:var(--bg);color:var(--tx)}
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 6 13.500h5.200L10 22l8-11.800h-5.400z"/></svg>الدوائر</div>
           </div>
         </div></div>
-        <div class="kws"><div class="kw" style="top:21%;--len:70px"><b>إنذار مبكر</b><small>قبل وقوع العطل</small></div><div class="kw" style="top:42%;--len:66px"><b>يطلب موافقتك</b><small>قبل أي توفير</small></div><div class="kw" style="top:65%;--len:64px"><b>عزل وتسجيل</b><small>موقع الدائرة محفوظ</small></div></div>
+        <div class="kws"><div class="kw" style="top:21%;--len:70px"><b>تنبيه طوارئ</b><small>قبل وقوع العطل</small></div><div class="kw" style="top:42%;--len:66px"><b>يطلب موافقتك</b><small>قبل أي توفير</small></div><div class="kw" style="top:65%;--len:64px"><b>عزل وتسجيل</b><small>موقع الدائرة محفوظ</small></div></div>
         <figcaption class="pcap"><strong>التنبيهات</strong><span>إنذارات مبكرة وطلبات موافقة وسجل الأحداث.</span></figcaption>
       </figure>
 
@@ -585,10 +602,20 @@ body{background:var(--bg);color:var(--tx)}
             <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 6 13.500h5.200L10 22l8-11.800h-5.400z"/></svg>الدوائر</div>
           </div>
         </div></div>
-        <div class="kws"><div class="kw" style="top:27%;--len:72px"><b>خط أساس لكل دائرة</b><small>يتعلّمه أمان</small></div><div class="kw" style="top:56%;--len:64px"><b>خارج المعتاد</b><small>يُراقَب ولا يُفصل فورًا</small></div><div class="kw" style="top:72%;--len:60px"><b>نطاق طبيعي</b><small>يتغيّر مع الموسم</small></div></div>
+        <div class="kws"><div class="kw" style="top:27%;--len:72px"><b>نمط الاستهلاك</b><small>يحلّله الذكاء الاصطناعي</small></div><div class="kw" style="top:56%;--len:64px"><b>استخدام غير معتاد</b><small>يُرصد ويُنبَّه عليه</small></div><div class="kw" style="top:72%;--len:60px"><b>نطاق طبيعي</b><small>يتغيّر مع الموسم</small></div></div>
         <figcaption class="pcap"><strong>الدوائر</strong><span>لكل دائرة خط أساس خاص بها، وهو أساس الإنذار المبكر.</span></figcaption>
       </figure>
 
+    </div>
+
+    <div class="alexa">
+      <div class="alexa-head"><h3>التحكم بالصوت عبر أليكسا</h3><span class="pill pill-soft">تكامل مقترح · مبدئي</span></div>
+      <p>يتفاعل المستخدم مع النظام بالأوامر الصوتية، ويمكن للنظام أتمتة الأجهزة المتوافقة بحسب تفضيلات المستخدم.</p>
+      <ul class="say">
+        <li><span>أليكسا، كم الطاقة التي أستهلكها الآن؟</span></li>
+        <li><span>أليكسا، أطفئي الأجهزة غير الضرورية.</span></li>
+        <li><span>أليكسا، اعرضي تقريري الأسبوعي للطاقة.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -624,7 +651,7 @@ const ICON = {
 };
 let R3 = null;
 const KW = [
-  {id: 'aman', dev: 'aman', a: [-3.4, 2.0, 1.6], d: [-.02, -.20], t: 'وحدة أمان', s: 'يتعلّم · يتوقّع · يحمي'},
+  {id: 'aman', dev: 'aman', a: [-3.4, 2.0, 1.6], d: [-.02, -.20], t: 'وحدة أمان', s: 'يراقب · يحلّل · يوصي'},
   {id: 'db', dev: 'db', a: [-3.4, 1.4, 2.62], d: [.09, .2], t: 'لوحة التوزيع', s: 'موضع التركيب الفعلي لأمان'},
   {id: 'ac', dev: 'ac', a: [-1.7, 2.65, -2.8], d: [.0, -.15], t: 'مكيّف الصالة', s: 'أكبر حمل في المنزل'},
   {id: 'tv', dev: 'tv', a: [-3.3, 1.05, -.4], d: [.05, .15], t: 'تلفاز', s: ''},
