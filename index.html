@@ -233,11 +233,11 @@ body{background:var(--bg);color:var(--tx)}
 .beacon{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}
 
 /* المسرح */
-.stage{position:relative;min-height:100svh;height:100svh;max-height:1080px;min-height:780px;overflow:hidden;background:radial-gradient(70% 80% at 50% 58%,#1c312c 0%,#0f1d1b 55%,#09100f 100%)}
+.stage{position:relative;height:auto;min-height:clamp(780px,100svh,1080px);overflow:hidden;background:radial-gradient(70% 80% at 50% 58%,#1c312c 0%,#0f1d1b 55%,#09100f 100%)}
 .stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(60% 60% at 50% 55%,#000,transparent);-webkit-mask-image:radial-gradient(60% 60% at 50% 55%,#000,transparent);pointer-events:none}
 .room-wrap{position:absolute;inset:0;z-index:1}
 #room{display:block;width:100%;height:100%;touch-action:pan-y}
-.hud{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:344px 1fr 344px;gap:20px;padding:78px 30px 118px;pointer-events:none}
+.hud{position:relative;box-sizing:border-box;min-height:clamp(780px,100svh,1080px);z-index:6;display:grid;grid-template-columns:344px 1fr 344px;gap:20px;padding:78px 30px 118px;pointer-events:none}
 .col{display:flex;flex-direction:column;gap:12px;min-height:0;pointer-events:none}
 .col-a{grid-column:1}.col-b{grid-column:3}
 .col>*{pointer-events:auto}
@@ -430,6 +430,9 @@ body{background:var(--bg);color:var(--tx)}
 .scenarios button.star[aria-pressed=true]{color:#0b1413}
 .cmp b{font-size:12px}
 @media (min-width:1101px) and (max-height:960px){.intro>p:not(.hook){display:none}.intro h1{margin-bottom:6px}}
+
+.room-tools button{white-space:nowrap}
+@media(max-width:700px){.room-tools{gap:6px}.room-tools button{padding:4px 10px;font-size:11.5px}}
 
 </style>
 </head>
@@ -954,6 +957,19 @@ function buildRoom() {
   const faultHalo = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), new THREE.MeshBasicMaterial({color: 0xff9a6a, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending})); faultG.add(faultHalo);
   const faultLight = new THREE.PointLight(0xff7a4a, 0, 3, 2); faultLight.position.set(-.8, 2.5, -2.4); scene.add(faultLight);
 
+  /* دخان متصاعد من منطقة الكاشف، وحلقات حرارة فوق المقبس */
+  const smokeTex = radial([[0, 'rgba(120,126,122,.95)'], [.5, 'rgba(110,116,112,.45)'], [1, 'rgba(160,166,160,0)']]);
+  const smokeP = [];
+  for (let i = 0; i < 34; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: smokeTex, transparent: true, opacity: 0, depthWrite: false, color: 0xffffff}));
+    sp.userData = {u: i / 34, sx: (Math.random() - .5) * .5, sz: (Math.random() - .5) * .25, sp: .08 + Math.random() * .06, r: .5 + Math.random() * .5};
+    sp.visible = false; scene.add(sp); smokeP.push(sp);
+  }
+  const heatRings = [0, 1, 2].map(i => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(.12, .135, 40), new THREE.MeshBasicMaterial({color: 0xff8a5a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide}));
+    m.position.set(-.8, 2.65, -2.84); m.userData.i = i; m.visible = false; scene.add(m); return m;
+  });
+
   /* كاشف دخان */
   const detG = new THREE.Group(); detG.position.set(1.4, 3.0, -2.95); scene.add(detG);
   const detBody = new THREE.Mesh(new THREE.CylinderGeometry(.16, .17, .05, 28), M(0xfcfbf6, {roughness: .4})); detBody.rotation.x = Math.PI / 2; detG.add(detBody);
@@ -1055,6 +1071,10 @@ function buildRoom() {
   R3.proj = proj;
   function layout() {
     const W = R3.W, H = R3.H;
+    const wr = R3.wrap.getBoundingClientRect();
+    const obs = Array.from(document.querySelectorAll('.stage .gp, .stage .edge, .stage .intro, .stage .scenarios, .stage .ticker, .stage .room-tools, .stage .top, #room-chip')).map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0).map(r => ({l: r.left - wr.left - 6, r: r.right - wr.left + 6, t: r.top - wr.top - 6, b: r.bottom - wr.top + 6}));
+    const placed = [];
+    const hit = (A, B) => A.l < B.r && A.r > B.l && A.t < B.b && A.b > B.t;
     KW.forEach(k => {
       const te = tagEls[k.id];
       const show = !k.only || k.only.includes(st.scene);
@@ -1065,6 +1085,10 @@ function buildRoom() {
       const cx = ax + k.d[0] * W, cy = ay + k.d[1] * H * 1.15;
       if (!te.w) { te.w = te.el.offsetWidth; te.h = te.el.offsetHeight; }
       te.el.style.transform = 'translate(' + (cx - te.w / 2).toFixed(1) + 'px,' + (cy - te.h / 2).toFixed(1) + 'px)';
+      const box = {l: cx - te.w / 2 - 3, r: cx + te.w / 2 + 3, t: cy - te.h / 2 - 3, b: cy + te.h / 2 + 3};
+      const clash = obs.some(o => hit(box, o)) || placed.some(p => hit(box, p)) || box.l < 0 || box.r > W || box.t < 0 || box.b > H;
+      te.el.style.visibility = te.ln.style.visibility = clash ? 'hidden' : 'visible';
+      if (!clash) placed.push(box);
       const vx = ax - cx, vy = ay - cy, f = Math.min((te.w / 2) / Math.max(Math.abs(vx), 1e-3), (te.h / 2) / Math.max(Math.abs(vy), 1e-3));
       te.ln.setAttribute('x1', (cx + vx * f).toFixed(1)); te.ln.setAttribute('y1', (cy + vy * f).toFixed(1));
       te.ln.setAttribute('x2', ax.toFixed(1)); te.ln.setAttribute('y2', ay.toFixed(1));
@@ -1104,6 +1128,26 @@ function buildRoom() {
     faultG.visible = (st.scene === 'fault' || st.scene === 'power');
     faultHalo.scale.setScalar(1 + (anim ? pulse * .5 : 0));
     faultLight.intensity = faultG.visible ? (st.iso ? .4 : 1.1 + pulse * .8) : 0;
+    {
+      const k = Math.max(0, Math.min(1, ((st.temp || 34) - 34) / 34));
+      faultDot.material.color.setRGB(1, .85 - .6 * k, .3 - .2 * k);
+      faultHalo.material.color.setRGB(1, .8 - .55 * k, .45 - .3 * k);
+      heatRings.forEach(m => {
+        const on = faultG.visible && !st.iso && k > .15;
+        m.visible = on; if (!on) return;
+        const u = ((anim ? t * .55 : 0) + m.userData.i / 3) % 1;
+        m.scale.setScalar(1 + u * 3.2); m.material.opacity = (1 - u) * .55 * k;
+      });
+      const smoking = st.emerg === 'smoke';
+      smokeP.forEach(sp => {
+        const d = sp.userData;
+        sp.visible = smoking; if (!smoking) { sp.material.opacity = 0; return; }
+        const u = ((anim ? t * d.sp : .4) + d.u) % 1;
+        sp.position.set(1.7 + d.sx * (1 + u * 2.2) - u * .6, .5 + u * 2.6, -1.2 + d.sz * 3);
+        const s = .5 + u * 2.0 * d.r; sp.scale.set(s, s, 1);
+        sp.material.opacity = Math.sin(Math.min(u, 1) * Math.PI) * .75;
+      });
+    }
     const em = !!st.emerg;
     alarmRing.visible = em; alarmRing.scale.setScalar(1 + (anim ? pulse * 1.2 : .5));
     alarmLight.intensity = em ? (anim ? 1 + pulse * 1.8 : 1.8) : 0;
@@ -1165,6 +1209,7 @@ function buildRoom() {
   R3.update = view => {
     st.tone = view.tone; st.scene = sim.active; st.iso = !!view.iso; st.power = view.power; st.kw = view.dev;
     st.emerg = sim.active === 'smoke' ? sim.emergency : '';
+    st.temp = view.temp;
     st.ac = view.dev.ac > .6 ? 'on' : view.dev.ac > 0 ? 'eco' : 'off';
     ['tv', 'lamp', 'charger'].forEach(k => { st[k] = view.dev[k] > 0 ? 'on' : 'off'; });
     tvScreen.material.map = st.tv === 'on' ? tvTexOn : tvTexOff; tvScreen.material.needsUpdate = true;
