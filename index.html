@@ -1617,7 +1617,7 @@ function showPhoneReport(key) {
   document.querySelectorAll('[data-preport]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preport === key)));
   const rep = reports[key], max = Math.max(...rep.load);
   $('ph-report').innerHTML =
-    '<div class="sum3"><div>الاستهلاك · ك.و.س<b>' + rep.use + '</b></div><div>الوفر التقديري<b>' + rep.save + '</b></div><div>أعلى استهلاك<b style="font-size:11.5px">' + rep.peak + '</b></div></div>' +
+    '<div class="sum3"><div>الاستهلاك<b><bdi>' + rep.use + '</bdi> <small style="font-size:9.5px;font-weight:600">ك.و.س</small></b></div><div>الوفر المتوقَّع<b>' + rep.save + '</b></div><div>وقت الذروة<b style="font-size:11.5px;white-space:nowrap"><bdi>' + rep.peak + '</bdi></b></div></div>' +
     '<div class="acard"><b style="font-size:12px;display:block;margin-bottom:6px">الاستهلاك حسب الفئة</b><ul class="abars">' +
     rep.load.map((v, i) => '<li><span>' + loadNames[i] + '</span><span class="bar-track" aria-hidden="true"><span style="width:' + (v / max * 100) + '%"></span></span><bdi>' + rt(v, 1) + '</bdi></li>').join('') +
     '</ul></div>' +
@@ -1659,6 +1659,21 @@ $('battery').addEventListener('input', event => {
 })();
 buildRoom();
 showPhoneReport('day');
+function fitKw(){
+  document.querySelectorAll('.pcol').forEach(function(col){
+    var ph = col.querySelector('.phone'); if (!ph) return;
+    var b = ph.getBoundingClientRect();
+    col.querySelectorAll('.kw').forEach(function(k){
+      if (getComputedStyle(k).position !== 'absolute') return;
+      var a = k.getBoundingClientRect();
+      var len = b.left >= a.right ? b.left - a.right : a.left - b.right;
+      k.style.setProperty('--len', Math.max(8, Math.round(len + 3)) + 'px');
+    });
+  });
+}
+fitKw(); window.addEventListener('resize', fitKw); window.addEventListener('load', fitKw);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitKw);
+
 document.querySelectorAll('[data-preport]').forEach(b => b.addEventListener('click', () => showPhoneReport(b.dataset.preport)));
 const phA = $('ph-approve');
 if (phA) phA.addEventListener('click', () => { const on = phA.getAttribute('aria-pressed') !== 'true'; phA.setAttribute('aria-pressed', String(on)); phA.textContent = on ? 'تمت الموافقة' : 'وافق على التوفير'; });
