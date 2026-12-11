@@ -412,6 +412,25 @@ body{background:var(--bg);color:var(--tx)}
 
 .intro .hook{font-size:13.5px;padding:7px 12px;margin:8px 0 10px}
 
+.edge{margin:10px 0 12px;padding:12px 14px;border:1px solid #dbfa7655;border-radius:14px;background:linear-gradient(180deg,#dbfa7620,#dbfa760a)}
+.edge-tag{display:inline-block;font-size:11px;font-weight:800;color:#0b1413;background:#dbfa76;border-radius:99px;padding:2px 10px}
+.edge h2{margin:7px 0 8px;font-size:18px;color:var(--tx);line-height:1.3}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp>div{padding:8px 10px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff14}
+.cmp .win{background:#dbfa7622;border-color:#dbfa7660}
+.cmp small{display:block;font-size:11px;color:var(--tx2);margin-bottom:2px}
+.cmp .win small{color:#dbfa76}
+.cmp b{font-size:12.5px;line-height:1.5;color:var(--tx);font-weight:600}
+.edge-go{display:block;margin-top:8px;font-size:11.5px;color:#dbfa76}
+.scenarios button.star{color:#dbfa76}
+
+.edge-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.edge h2{margin:0;font-size:16px}
+.edge{padding:10px 12px;margin:8px 0 10px}
+.scenarios button.star[aria-pressed=true]{color:#0b1413}
+.cmp b{font-size:12px}
+@media (min-width:1101px) and (max-height:960px){.intro>p:not(.hook){display:none}.intro h1{margin-bottom:6px}}
+
 </style>
 </head>
 <body>
@@ -431,8 +450,15 @@ body{background:var(--bg);color:var(--tx)}
     <div class="col col-a">
       <div class="intro">
         <h1 id="sim-title">توقّف عن هدر الطاقة</h1>
-        <p><b>أمان</b>: نظام ذكي لطاقة المنزل يعمل بالذكاء الاصطناعي. يتصل بالنظام الكهربائي للمنزل، ويجمع بيانات الاستهلاك لحظيًا، ويحلّل نمطه، ويكشف الاستخدام غير المعتاد والهدر، ويقترح طرق التوفير.</p>
-        <p class="hook"><b>القاطع العادي لا يرى السلك الذي يسخن. أمان يراه وينبّهك قبل الحريق.</b></p>
+        <p><b>أمان</b>: نظام ذكي لطاقة المنزل بالذكاء الاصطناعي، يراقب الاستهلاك لحظيًا ويحلّل نمطه، ويكشف الهدر والاستخدام غير المعتاد، ويقترح التوفير.</p>
+        <div class="edge" role="note" aria-label="نقطة قوة أمان">
+          <div class="edge-top"><span class="edge-tag">نقطة قوة أمان</span><h2>يكشف ما لا يكشفه القاطع</h2></div>
+          <div class="cmp">
+            <div><small>القاطع العادي</small><b>يفصل عند زيادة التيار فقط</b></div>
+            <div class="win"><small>أمان</small><b>يلتقط ارتفاع حرارة التوصيل والتيار طبيعي</b></div>
+          </div>
+          
+        </div>
         <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>تنبيهات الطوارئ</span> <span class="pill">محاكاة · أرقام مبدئية</span>
       </div>
       <article class="gp decision" id="decision" data-tone="ok" aria-live="polite">
@@ -479,7 +505,7 @@ body{background:var(--bg);color:var(--tx)}
       <span class="verb">يوصي</span>
       <button data-scenario="away" aria-pressed="false">مغادرة متوقعة</button>
       <span class="verb">ينبّه عند الطوارئ</span>
-      <button data-scenario="fault" aria-pressed="false">اشتباه خلل</button>
+      <button data-scenario="fault" aria-pressed="false" class="star">★ اشتباه خلل</button>
       <button data-scenario="power" aria-pressed="false">عودة التغذية</button>
       <button data-scenario="smoke" aria-pressed="false">دخان أو غاز</button>
       <span class="verb verb-x">مثال جانبي</span>
@@ -662,7 +688,7 @@ const KW = [
   {id: 'ac', dev: 'ac', a: [-1.7, 2.65, -2.8], d: [.0, -.15], t: 'مكيّف الصالة', s: 'أكبر حمل في المنزل'},
   {id: 'tv', dev: 'tv', a: [-3.3, 1.05, -.4], d: [.05, .15], t: 'تلفاز', s: ''},
   {id: 'det', dev: 'det', a: [1.4, 3.0, -2.9], d: [-.03, -.17], t: 'كاشف دخان وCO مستقل', s: 'لا يعتمد على أمان'},
-  {id: 'lamp', dev: 'lamp', a: [3.0, 1.9, -2.4], d: [.09, -.03], t: 'إنارة الصالة', s: ''},
+  {id: 'lamp', dev: 'lamp', a: [3.0, 1.9, -2.4], d: [-.05, .12], t: 'إنارة الصالة', s: ''},
   {id: 'chg', dev: 'charger', a: [2.85, .75, 2.2], d: [.09, .05], t: 'منفذ شحن ذكي', s: 'يتوقف عند 100%'},
   {id: 'occ', dev: 'occ', a: [2.3, 1.15, 0], d: [-.02, .13], t: 'مؤشّر الإشغال', s: 'من نمط الحمل لا من كاميرا'},
   {id: 'flt', dev: 'flt', a: [-.8, 2.65, -2.9], d: [.06, .12], t: 'نقطة توصيل مراقَبة', s: 'حرارة + قوس كهربائي', only: ['fault', 'power']}
@@ -1217,7 +1243,7 @@ const scenarios = {
   fault: {
     circuit: 'دائرة تكييف الصالة', metric: 'ac', dev: D(2.4, .14, .07, .02, .22), temp: 68, volt: 226, tone: 'caution',
     status: 'تنبيه مبكر', title: 'يُشتبه في خلل عند نقطة توصيل',
-    text: 'القاطع العادي لا يرى السلك الذي يسخن، لأن الكهرباء طبيعية. أمان يراه وينبّهك قبل الحريق: الحرارة ارتفعت عند مقبس التكييف والحمل لم يتغيّر.',
+    text: 'الحمل 2.40 ك.و كما في الذروة الطبيعية، فلا يتحرك القاطع العادي. لكن حرارة التوصيل ارتفعت من 34° إلى 68° م، وهذا ما التقطه أمان وينبّه عليه مبكرًا.',
     evidence: ['القدرة مساوية للذروة الطبيعية في حالة المقارنة.', 'الحرارة تصعد رغم ثبات القدرة تقريبًا.'],
     traces: [[.65,.7,.8,1.3,1.25,1.9,1.8,2.4,2.35,2.4,2.36,2.4],[30,31,34,38,40,45,46,51,55,59,65,68]]
   },
