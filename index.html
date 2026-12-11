@@ -407,6 +407,11 @@ body{background:var(--bg);color:var(--tx)}
 .say{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0;padding:0}
 .say li span{display:block;padding:11px 14px;border-radius:14px 14px 14px 4px;background:#7fc4ff1c;border:1px solid #7fc4ff44;color:var(--tx);font-size:13.5px;font-weight:600}
 
+.intro .hook{margin:10px 0 12px;padding:9px 13px;border-inline-start:3px solid #dbfa76;background:#dbfa7614;border-radius:8px;color:#dbfa76;font-size:14px;line-height:1.6}
+.intro .hook b{color:#dbfa76}
+
+.intro .hook{font-size:13.5px;padding:7px 12px;margin:8px 0 10px}
+
 </style>
 </head>
 <body>
@@ -426,7 +431,8 @@ body{background:var(--bg);color:var(--tx)}
     <div class="col col-a">
       <div class="intro">
         <h1 id="sim-title">توقّف عن هدر الطاقة</h1>
-        <p><b>أمان</b>: نظام ذكي لطاقة المنزل يعمل بالذكاء الاصطناعي. يتصل بالنظام الكهربائي للمنزل، ويجمع بيانات الاستهلاك لحظيًا، ويحلّل نمطه، ويكشف الاستخدام غير المعتاد والهدر، ويقترح طرق التوفير. وضعناه في الصالة هنا ليظهر عمله.</p>
+        <p><b>أمان</b>: نظام ذكي لطاقة المنزل يعمل بالذكاء الاصطناعي. يتصل بالنظام الكهربائي للمنزل، ويجمع بيانات الاستهلاك لحظيًا، ويحلّل نمطه، ويكشف الاستخدام غير المعتاد والهدر، ويقترح طرق التوفير.</p>
+        <p class="hook"><b>القاطع العادي لا يرى السلك الذي يسخن. أمان يراه وينبّهك قبل الحريق.</b></p>
         <span class="pill pill-soft"><span class="beacon" aria-hidden="true"></span>تنبيهات الطوارئ</span> <span class="pill">محاكاة · أرقام مبدئية</span>
       </div>
       <article class="gp decision" id="decision" data-tone="ok" aria-live="polite">
@@ -1211,7 +1217,7 @@ const scenarios = {
   fault: {
     circuit: 'دائرة تكييف الصالة', metric: 'ac', dev: D(2.4, .14, .07, .02, .22), temp: 68, volt: 226, tone: 'caution',
     status: 'تنبيه مبكر', title: 'يُشتبه في خلل عند نقطة توصيل',
-    text: 'ارتفاع الحرارة عند مقبس التكييف مع مؤشرات قوس متقطعة وخروج الحمل عن نمط الدائرة يستدعي فحصًا مختصًا.',
+    text: 'القاطع العادي لا يرى السلك الذي يسخن، لأن الكهرباء طبيعية. أمان يراه وينبّهك قبل الحريق: الحرارة ارتفعت عند مقبس التكييف والحمل لم يتغيّر.',
     evidence: ['القدرة مساوية للذروة الطبيعية في حالة المقارنة.', 'الحرارة تصعد رغم ثبات القدرة تقريبًا.'],
     traces: [[.65,.7,.8,1.3,1.25,1.9,1.8,2.4,2.35,2.4,2.36,2.4],[30,31,34,38,40,45,46,51,55,59,65,68]]
   },
