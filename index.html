@@ -1259,14 +1259,51 @@ function buildRoom() {
 
   /* وحدة أمان (العنصر البطل) */
   const amanG = new THREE.Group(); amanG.position.set(-3.5 + .1, 2.0, 1.6); scene.add(amanG);
-  const silver = M(0xd9dcd5, {roughness: .32, metalness: .7, envMap: envTex, envMapIntensity: 1.2});
-  rb(.22, 1.04, .8, .06, silver, 0, 0, 0, amanG);
-  const amanCv = document.createElement('canvas'); amanCv.width = 248; amanCv.height = 320;
+  const amanCv = document.createElement('canvas'); amanCv.width = 512; amanCv.height = 150;
   const amanTex = tex(amanCv);
-  const amanFace = new THREE.Mesh(new THREE.PlaneGeometry(.7, .92), new THREE.MeshBasicMaterial({map: amanTex}));
-  amanFace.rotation.y = Math.PI / 2; amanFace.position.x = .118; amanG.add(amanFace);
-  const amanLed = new THREE.Mesh(new THREE.SphereGeometry(.028, 12, 8), new THREE.MeshBasicMaterial({color: 0xb6e04a}));
-  amanLed.position.set(.122, .37, -.27); amanG.add(amanLed);
+  const amanLed = new THREE.Mesh(new THREE.CircleGeometry(.17, 24), new THREE.MeshBasicMaterial({color: 0xb6e04a}));
+  let amanStrip0;
+  {
+    /* نموذج الجهاز: نفس تركيب محاكي الجهاز مبسّطًا ومصغّرًا */
+    const mdl = new THREE.Group(); mdl.scale.setScalar(.23); mdl.rotation.y = Math.PI / 2; amanG.add(mdl);
+    const BM = (c, o) => new THREE.MeshBasicMaterial(Object.assign({color: c}, o || {}));
+    const shell = M(0xe3eae6, {roughness: .42, envMap: envTex, envMapIntensity: .6});
+    rb(5.6, 3.0, 1.1, .3, shell, 0, .8, 0, mdl);
+    rb(5.6, 1.6, 1.1, .3, M(0xeef2ef, {roughness: .38, envMap: envTex, envMapIntensity: .7}), 0, -1.5, 0, mdl);
+    bx(5.5, .05, 1.0, M(0x6b7873), 0, -.7, 0, mdl, false);
+    bx(5.0, 2.6, .02, BM(0x04100d), 0, .8, .56, mdl, false);
+    const pcbTex = tex(cv(940, 220, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#1d6a52'); gr.addColorStop(1, '#0f3f31'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(80,225,175,.45)'; g.lineWidth = 4; g.lineCap = 'round';
+      [[40, 40, 330, 40], [40, 80, 300, 80, 300, 110], [900, 60, 760, 60], [860, 110, 700, 110, 700, 190], [40, 180, 380, 180], [560, 180, 880, 180]].forEach(p => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); });
+      g.fillStyle = 'rgba(210,230,220,.6)'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(30 + i * 34, 208, 4, 0, 7); g.fill(); }
+    }));
+    put(new THREE.Mesh(new THREE.PlaneGeometry(4.7, 1.1), BM(0xffffff, {map: pcbTex})), 0, 1.5, .58, mdl, false);
+    bx(.92, .92, .12, M(0x11171b, {roughness: .35, metalness: .3}), 0, 1.5, .66, mdl, false);
+    const chipTex = tex(cv(128, 128, g => { g.fillStyle = '#11171b'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#eaf1e5'; g.font = '700 30px Arial'; g.textAlign = 'center'; g.fillText('ESP32', 64, 66); g.fillStyle = '#dbfa76'; g.font = '700 24px Arial'; g.fillText('AI', 64, 96); }));
+    put(new THREE.Mesh(new THREE.PlaneGeometry(.8, .8), BM(0xffffff, {map: chipTex})), 0, 1.5, .73, mdl, false);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.42, .14, 14, 36), M(0x0e1214, {roughness: .4}));
+    put(ring, -1.75, 1.5, .72, mdl, false);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 1.1, 10), M(0xb8743a, {roughness: .4, metalness: .5}));
+    rod.rotation.z = Math.PI / 2; put(rod, -1.95, 1.5, .72, mdl, false);
+    bx(.95, .38, .3, M(0x2a3033), 1.6, 1.15, .72, mdl, false);
+    [1.35, 1.85].forEach(x => { const sc = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .06, 14), M(0x8a949a, {metalness: .6})); sc.rotation.x = Math.PI / 2; put(sc, x, 1.15, .89, mdl, false); });
+    cyl(.025, .025, .6, M(0xd9d4c8), 1.6, 1.52, .72, mdl, 8);
+    put(new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), BM(0xf0e6c8)), 1.6, 1.85, .72, mdl, false);
+    for (let i = 0; i < 6; i++) {
+      const x = -2.1 + i * .84;
+      bx(.64, .95, .3, M(0xf4f7f5, {roughness: .45}), x, -.02, .72, mdl, false);
+      bx(.28, .46, .1, M(0x1a2226), x, -.08, .9, mdl, false);
+      put(new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), BM(0x6b7873)), x, .3, .88, mdl, false);
+      const strip = bx(.46, .07, .04, BM(0x9fe8b0), x, -.4, .88, mdl, false);
+      if (i === 0) amanStrip0 = strip;
+    }
+    bx(3.3, 1.0, .06, BM(0x050a0c), -.05, -1.5, .57, mdl, false);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(3.2, .94), BM(0xffffff, {map: amanTex})), -.05, -1.5, .61, mdl, false);
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(.26, .26, .06, 28), M(0xf4f7f5)); btn.rotation.x = Math.PI / 2; put(btn, 2.15, -1.5, .58, mdl, false);
+    amanLed.position.set(2.15, -1.5, .62); mdl.add(amanLed);
+    cyl(.07, .07, .95, M(0x15191b), 2.1, 2.78, -.1, mdl, 10);
+  }
   const amanRing = new THREE.Mesh(new THREE.RingGeometry(.5, .53, 48), new THREE.MeshBasicMaterial({color: 0xdbfa76, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
   amanRing.rotation.y = Math.PI / 2; amanRing.position.set(-3.43, 2.0, 1.6); scene.add(amanRing);
   const amanGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({map: radial([[0, 'rgba(219,250,118,.8)'], [.45, 'rgba(219,250,118,.22)'], [1, 'rgba(219,250,118,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
@@ -1387,22 +1424,24 @@ function buildRoom() {
   const st = {tone: 'ok', scene: 'normal', ac: 'on', tv: 'on', lamp: 'on', charger: 'on', emerg: '', iso: false, power: 2.4, kw: {}};
   R3 = {renderer, scene, camera, st, wires, tagEls, cam, wrap, canvas, W: 0, H: 0};
 
+  const amanLogo = new Image(); let amanLogoTried = false;
   function drawAman(t) {
+    if (!amanLogoTried) { try { amanLogo.src = LOGO_URI; amanLogoTried = true; } catch (e) { /* الشعار لم يُعرَّف بعد */ } }
     const g = amanCv.getContext('2d'), w = amanCv.width, h = amanCv.height;
-    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#eceee8'); gr.addColorStop(1, '#c4c9bf');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#0a1211'; g.beginPath(); if (g.roundRect) g.roundRect(14, 16, w - 28, 140, 16); else g.rect(14, 16, w - 28, 140); g.fill();
-    const col = st.tone === 'danger' ? '#ffa89b' : st.tone === 'caution' ? '#ffda85' : '#c5f24f';
-    g.strokeStyle = col; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = col; g.shadowBlur = 10; g.beginPath();
-    for (let x = 26; x <= w - 26; x += 4) { const a = Math.sin((x + t * 70) / 17) * (14 + Math.min(st.power, 3) * 7) * Math.sin((x - 18) / 42); const y = 92 + a; x === 26 ? g.moveTo(x, y) : g.lineTo(x, y); }
-    g.stroke(); g.shadowBlur = 0;
-    g.fillStyle = col; g.beginPath(); g.arc(w - 34, 38, 6, 0, 7); g.fill();
-    g.fillStyle = '#172320'; g.font = '700 62px Arial'; g.textAlign = 'center';
-    g.fillText(st.power.toFixed(st.power < .1 && st.power > 0 ? 3 : 2), w / 2, 238);
-    g.font = '700 22px Arial'; g.fillStyle = '#5b685d'; g.fillText('kW · AMAN', w / 2, 278);
+    const col = st.tone === 'danger' ? '#ffa89b' : st.tone === 'caution' ? '#ffda85' : '#dbfa76';
+    g.fillStyle = '#03080a'; g.fillRect(0, 0, w, h);
+    if (amanLogo.complete && amanLogo.naturalWidth) g.drawImage(amanLogo, 8, 5, 140, 140);
+    g.textBaseline = 'middle';
+    g.fillStyle = '#93a79b'; g.font = '500 25px sans-serif'; g.textAlign = 'right'; g.direction = 'ltr';
+    g.fillText(st.power.toFixed(2) + ' kW', 496, 40);
+    g.fillStyle = col; g.textAlign = 'center'; g.direction = 'rtl';
+    const txt = st.iso ? 'دائرة معزولة' : (st.status || 'تشغيل معتاد');
+    let fs = 46; do { g.font = '700 ' + fs + 'px "AMAN Arabic", Tahoma, sans-serif'; fs -= 2; } while (fs > 22 && g.measureText(txt).width > 330);
+    g.fillText(txt, 328, 104); g.direction = 'ltr';
     amanTex.needsUpdate = true;
     amanLed.material.color.set(col);
     amanRing.material.color.set(col);
+    if (amanStrip0) amanStrip0.material.color.set(st.iso ? 0xffa89b : 0x9fe8b0);
   }
 
   let last = 0, visible = true, acc = 0;
@@ -1547,7 +1586,7 @@ function buildRoom() {
   resize();
 
   R3.update = view => {
-    st.tone = view.tone; st.scene = sim.active; st.iso = !!view.iso; st.power = view.power; st.kw = view.dev;
+    st.tone = view.tone; st.status = view.status; st.scene = sim.active; st.iso = !!view.iso; st.power = view.power; st.kw = view.dev;
     st.emerg = sim.active === 'smoke' ? sim.emergency : '';
     st.temp = view.temp;
     st.ac = view.dev.ac > .6 ? 'on' : view.dev.ac > 0 ? 'eco' : 'off';
