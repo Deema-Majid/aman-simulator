@@ -638,7 +638,7 @@ var AMAN_LANG = 'ar';
     }
   }).observe(document, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   document.addEventListener('DOMContentLoaded', function () {
-    node(document.documentElement); document.title = de.getAttribute('data-view') === 'device' ? 'AMAN | Inside the AMAN unit: the 3D device' : de.getAttribute('data-view') === 'app' ? 'AMAN | The AMAN app on your phone' : 'AMAN | Try the AMAN unit in your living room';
+    node(document.documentElement); document.title = de.getAttribute('data-view') === 'device' ? 'AMAN | Inside the AMAN unit: the 3D device' : de.getAttribute('data-view') === 'app' ? 'AMAN | The AMAN app on your phone' : 'AMAN | Early-warning simulator for hot connections';
     var b = document.getElementById('lang-btn'); if (b) { b.textContent = '\u0639\u0631\u0628\u064a'; b.setAttribute('aria-label', 'Switch to Arabic'); b.title = '\u0627\u0644\u0639\u0631\u0628\u064a\u0629'; }
   });
 })();
