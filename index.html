@@ -1265,7 +1265,7 @@ function buildRoom() {
   let amanStrip0;
   {
     /* نموذج الجهاز: نفس تركيب محاكي الجهاز مبسّطًا ومصغّرًا */
-    const mdl = new THREE.Group(); mdl.scale.setScalar(.23); mdl.rotation.y = Math.PI / 2; amanG.add(mdl);
+    const mdl = new THREE.Group(); mdl.scale.setScalar(.14); mdl.rotation.y = Math.PI / 2; amanG.add(mdl);
     const BM = (c, o) => new THREE.MeshBasicMaterial(Object.assign({color: c}, o || {}));
     const shell = M(0xe3eae6, {roughness: .42, envMap: envTex, envMapIntensity: .6});
     rb(5.6, 3.0, 1.1, .3, shell, 0, .8, 0, mdl);
@@ -1304,7 +1304,7 @@ function buildRoom() {
     amanLed.position.set(2.15, -1.5, .62); mdl.add(amanLed);
     cyl(.07, .07, .95, M(0x15191b), 2.1, 2.78, -.1, mdl, 10);
   }
-  const amanRing = new THREE.Mesh(new THREE.RingGeometry(.5, .53, 48), new THREE.MeshBasicMaterial({color: 0xdbfa76, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
+  const amanRing = new THREE.Mesh(new THREE.RingGeometry(.38, .4, 48), new THREE.MeshBasicMaterial({color: 0xdbfa76, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
   amanRing.rotation.y = Math.PI / 2; amanRing.position.set(-3.43, 2.0, 1.6); scene.add(amanRing);
   const amanGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({map: radial([[0, 'rgba(219,250,118,.8)'], [.45, 'rgba(219,250,118,.22)'], [1, 'rgba(219,250,118,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
   amanGlow.rotation.y = Math.PI / 2; amanGlow.position.set(-3.45, 2.0, 1.6); scene.add(amanGlow);
